@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 import { AGENDA } from '../data/agenda';
+import InfoDatos from '../components/InfoDatos.astro';
 ---
 <Base title="Reservar una llamada" description={`Reserva una videollamada gratuita de ${AGENDA.duracionMin} minutos por Google Meet para ver qué puedes automatizar en tu negocio.`}>
   <section class="section">
@@ -56,6 +57,7 @@ import { AGENDA } from '../data/agenda';
             <input type="checkbox" name="consentimiento" required />
             <span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>. Entiendo que la reserva se gestiona con Google Calendar y Google Meet.</span>
           </label>
+          <InfoDatos finalidad="Agendar la llamada que reservas, enviarte la invitación de Google Meet y atenderte." proveedores="Supabase, Cloudflare y Google" />
           <input type="text" name="web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
           <div data-turnstile></div>
           <button class="btn btn-primary" type="submit">Confirmar reserva</button>

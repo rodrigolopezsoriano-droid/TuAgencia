@@ -1,5 +1,6 @@
 ---
 // Calculadora de ahorro: sirve de gancho y de primer contacto.
+import InfoDatos from './InfoDatos.astro';
 ---
 <div class="calc card" data-calc>
   <div class="inputs">
@@ -33,6 +34,7 @@
       </div>
       <input type="text" name="web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
       <small class="muted">Al enviarlo aceptas la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</small>
+      <InfoDatos finalidad="Enviarte por email el resultado de tu cálculo de ahorro." />
       <p class="envio-estado" role="status" aria-live="polite" data-envio-estado></p>
     </form>
     <small class="muted">Estimación orientativa. En la auditoría gratuita lo calculamos con tus datos reales.</small>

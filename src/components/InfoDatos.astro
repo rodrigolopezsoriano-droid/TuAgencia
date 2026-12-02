@@ -1,0 +1,36 @@
+---
+// Información básica de protección de datos (primera capa, art. 13 RGPD) para poner debajo de cada formulario.
+// La información completa está en /privacidad.
+import { TITULAR as T } from '../data/legal';
+interface Props {
+  finalidad: string; // para qué usamos los datos de ESTE formulario
+  proveedores?: string; // quién los trata por nosotros en este formulario
+  legitimacion?: string;
+}
+const {
+  finalidad,
+  proveedores = 'Supabase y Cloudflare',
+  legitimacion = 'tu solicitud (medidas precontractuales)',
+} = Astro.props;
+---
+<div class="info-datos" role="note">
+  <p class="t">Información básica sobre protección de datos</p>
+  <dl>
+    <div><dt>Responsable</dt><dd>{T.nombre} (TuAgencia)</dd></div>
+    <div><dt>Finalidad</dt><dd>{finalidad}</dd></div>
+    <div><dt>Legitimación</dt><dd>{legitimacion}</dd></div>
+    <div><dt>Destinatarios</dt><dd>No cedemos tus datos a terceros, salvo obligación legal. Los tratan por nuestra cuenta nuestros proveedores ({proveedores}).</dd></div>
+    <div><dt>Derechos</dt><dd>Acceso, rectificación, supresión y otros, escribiendo a {T.email}.</dd></div>
+    <div><dt>Más información</dt><dd>En la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</dd></div>
+  </dl>
+</div>
+<style>
+  .info-datos { font-size: 0.78rem; line-height: 1.45; color: inherit; opacity: 0.8; }
+  .info-datos .t { margin: 0; font-weight: 600; }
+  .info-datos dl { margin: 6px 0 0; display: grid; gap: 4px; }
+  .info-datos dl div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .info-datos dt { font-weight: 600; }
+  .info-datos dd { margin: 0; }
+  .info-datos a { color: inherit; text-decoration: underline; }
+  @media (max-width: 480px) { .info-datos dl div { grid-template-columns: 1fr; gap: 0; } }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { SOLUCIONES } from '../data/soluciones';
 import { SITE } from '../data/site';
+import InfoDatos from './InfoDatos.astro';
 ---
 <form class="form card" data-form novalidate>
   <div class="row">
@@ -38,6 +39,7 @@ import { SITE } from '../data/site';
     <input type="checkbox" name="acepta" required />
     <span>He leído y acepto la <a href="/privacidad" target="_blank">política de privacidad</a>.</span>
   </label>
+  <InfoDatos finalidad="Responder a tu consulta y, si nos lo pides, preparar tu auditoría o propuesta." />
   <!-- trampa anti-spam: los humanos no la ven -->
   <input type="text" name="web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
   <button class="btn btn-primary" type="submit">Enviar y pedir mi auditoría</button>

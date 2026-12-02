@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { icono } from '../scripts/area/util';
+import InfoDatos from '../components/InfoDatos.astro';
 ---
 <Base title="Área cliente" description="Accede o regístrate en tu área de TuAgencia: tus solicitudes, horas ahorradas, estado de tus automatizaciones e informes." noindex>
   <div class="area">
@@ -76,6 +77,7 @@ import { icono } from '../scripts/area/util';
             <input type="checkbox" name="acepta" required />
             <span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
           </label>
+          <InfoDatos finalidad="Crear y gestionar tu cuenta del área de cliente y atender tus solicitudes." legitimacion="Las condiciones del área de cliente que aceptas al registrarte y, si eres cliente, el contrato." />
           <button class="btn btn-primary" type="submit" style="width:100%">Crear mi cuenta</button>
           <p class="msg" data-msg="registro" role="status" aria-live="polite"></p>
         </form>

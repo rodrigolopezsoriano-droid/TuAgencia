@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
+import InfoDatos from '../components/InfoDatos.astro';
 ---
 <Base
   title="Informe gratis de tus reseñas de Google"
@@ -49,6 +50,7 @@ import { SITE } from '../data/site';
           <input type="checkbox" name="acepta" required />
           <span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
         </label>
+        <InfoDatos finalidad="Preparar y enviarte el informe de reseñas de tu negocio y responder a tu solicitud." />
         <input type="text" name="web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
         <button class="btn btn-primary" type="submit">Quiero mi informe gratis</button>
         <p class="status" role="status" aria-live="polite" data-status></p>
