@@ -17,7 +17,9 @@ from datetime import datetime
 # ─────────────────────────────────────────────
 # CONFIGURACIÓN (el único dato variable por cliente)
 # ─────────────────────────────────────────────
-API_KEY = "KEY"  # Google Places API, ~0.02€ por búsqueda
+# Google Places API (~0.02 € por búsqueda). La clave NUNCA va en el código: se lee de la variable de entorno.
+#   PowerShell:  $env:GOOGLE_PLACES_API_KEY = "tu-clave"; python scripts/reputacion_local.py
+API_KEY = os.environ.get("GOOGLE_PLACES_API_KEY", "")
 NOMBRE_NEGOCIO = "Academia Magistral Alcala de Henares"  # Cambiar por cada demo
 NOMBRE_CLIENTE = "Academia Magistral"             # Para personalizar el PDF
 
@@ -336,6 +338,9 @@ def generar_pdf_informe(info_negocio: dict, analisis: dict, impacto: dict, nombr
 # EJECUCIÓN PRINCIPAL
 # ─────────────────────────────────────────────
 if __name__ == "__main__":
+    if not API_KEY:
+        print("❌ Falta la clave: define la variable de entorno GOOGLE_PLACES_API_KEY (ver arriba).")
+        exit(1)
     print(f"🔍 Analizando: {NOMBRE_NEGOCIO}...")
     
     info = buscar_place_id(NOMBRE_NEGOCIO)

@@ -37,13 +37,13 @@ Estilo Apple (limpio, mucho espacio, color de marca `#6366F1`), SEO local y cost
 | Blog (borradores con `draft: true`) | `src/content/blog/*.md` · `src/content.config.ts` |
 
 Los informes `public/informe_*.pdf` y las demos `public/demo*.html` ya se han enviado a clientes: **no cambiar sus nombres ni URLs**.
-`public/spaceverona/`, `demo_spaceverona.html` y `demo-spaceverona.html` son demos privadas para un cliente potencial (noindex). `scripts/reputacion_local.py` genera los informes de reputación (necesita una clave de Google Places en la constante `API_KEY`: ponerla solo en local y **nunca subirla** a GitHub; pendiente de pasarla a variable de entorno).
+`public/spaceverona/`, `demo_spaceverona.html` y `demo-spaceverona.html` son demos privadas para un cliente potencial (noindex). `scripts/reputacion_local.py` genera los informes de reputación (lee la clave de Google Places de la variable de entorno `GOOGLE_PLACES_API_KEY`; **nunca escribirla en el código** ni subirla a GitHub. Ojo: esa API cobra por búsqueda).
 
 ## Comandos
 ```bash
 npm install       # instalar dependencias
 npm run dev       # servidor local en http://localhost:4321
-npm run build     # compila a dist/ (debe dar 25 páginas sin errores)
+npm run build     # compila a dist/ (debe dar 30 páginas sin errores)
 npm run preview   # sirve dist/ en local
 npm run seo       # revisa canonical, H1 único y description única de todas las páginas (tras npm run build)
 npm test          # pruebas de la agenda (simulan Google) y de la seguridad de la base de datos (Postgres en memoria)
