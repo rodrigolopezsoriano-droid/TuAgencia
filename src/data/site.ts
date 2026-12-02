@@ -46,7 +46,7 @@ export const GARANTIA = 'Si en la auditoría no encontramos al menos 3 horas sem
 export const FAQ = [
   {
     p: '¿Necesito saber de tecnología?',
-    r: 'No. Nos adaptamos a las herramientas que ya usas (WhatsApp, Google Calendar, Excel, tu correo…) y formamos a tu equipo en una sesión de 30 minutos.',
+    r: 'No. Nos encargamos de toda la parte técnica, lo adaptamos a tu forma de trabajar y formamos a tu equipo en una sesión de 30 minutos.',
   },
   {
     p: '¿Cuánto se tarda en tenerlo funcionando?',
