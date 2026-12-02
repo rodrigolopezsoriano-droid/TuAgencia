@@ -1,0 +1,123 @@
+/* Disfraces de temporada. Se activan con <html data-temporada="…"> (lo pone src/components/Temporada.astro según la fecha). */
+
+/* ── Aviso de arriba ─────────────────────────────────── */
+.temporada { position: relative; overflow: hidden; background: var(--ink); color: #fff; font-size: 0.98rem; font-weight: 500; }
+.temporada-in { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 10px 0; position: relative; z-index: 1; }
+.temporada p { margin: 0; text-align: center; line-height: 1.4; }
+.temporada a { display: inline-block; margin-left: 6px; padding: 4px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); transition: transform 0.2s; }
+.temporada a:hover { transform: scale(1.05); }
+.temporada-x { flex: none; background: transparent; border: 0; color: rgba(255, 255, 255, 0.85); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+.temporada-x:hover { color: #fff; background: rgba(255, 255, 255, 0.15); }
+.temporada::after { /* brillo que recorre la franja */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-100%); animation: t-brillo 4s ease-in-out infinite;
+}
+@keyframes t-brillo { 60%, 100% { transform: translateX(100%); } }
+
+/* ── Accesorio del logo ──────────────────────────────── */
+.t-brand { position: relative; }
+.t-accesorio { position: absolute; pointer-events: none; line-height: 1; z-index: 2; }
+.t-accesorio svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18)); }
+.t-gorro-papa-noel { width: 34px; left: -9px; top: -18px; transform: rotate(-18deg); animation: t-balanceo 3s ease-in-out infinite; transform-origin: 30% 90%; }
+.t-gorro-fiesta { width: 20px; left: 0; top: -18px; transform: rotate(-14deg); }
+.t-emoji { font-size: 15px; left: 14px; top: -10px; }
+.foot .t-gorro-papa-noel { width: 26px; left: -6px; top: -13px; }
+@keyframes t-balanceo { 50% { transform: rotate(-8deg); } }
+
+/* ── Mensaje del pie ─────────────────────────────────── */
+.t-pie { margin: 0; padding: 18px 20px; text-align: center; font-size: 1.05rem; font-weight: 700; color: #fff; background: var(--ink); }
+
+/* ── Lo que cae ──────────────────────────────────────── */
+.t-caen { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.t-caen span { position: absolute; top: -40px; animation: t-caer linear infinite; will-change: transform; }
+.t-quieto span { animation: none; }
+@keyframes t-caer {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  50% { transform: translate3d(30px, 50vh, 0) rotate(180deg); }
+  100% { transform: translate3d(-20px, 110vh, 0) rotate(360deg); }
+}
+
+/* ═══════════════════ NAVIDAD ═══════════════════ */
+html[data-temporada='navidad'] {
+  --brand: #dc2626; --brand-2: #b91c1c; --brand-soft: #fef2f2;
+}
+html[data-temporada='navidad'] .temporada { background: linear-gradient(90deg, #14532d, #166534 35%, #b91c1c 65%, #7f1d1d); }
+html[data-temporada='navidad'] .temporada a { color: #b91c1c; }
+html[data-temporada='navidad'] .grad { background-image: linear-gradient(100deg, #dc2626 5%, #16a34a 55%, #ca8a04 100%); }
+html[data-temporada='navidad'] .btn-primary {
+  background: repeating-linear-gradient(-45deg, #dc2626 0 14px, #b91c1c 14px 28px); box-shadow: 0 6px 20px rgba(220, 38, 38, 0.38);
+}
+html[data-temporada='navidad'] .brand svg path { stroke: #dc2626; }
+html[data-temporada='navidad'] .brand svg circle { fill: #16a34a; }
+html[data-temporada='navidad'] .brand .dot { color: #16a34a; }
+html[data-temporada='navidad'] #progreso { background: repeating-linear-gradient(90deg, #dc2626 0 20px, #fff 20px 30px, #16a34a 30px 50px, #fff 50px 60px); }
+html[data-temporada='navidad'] .t-caen span { color: #60a5fa; text-shadow: 0 0 3px #bfdbfe; }
+html[data-temporada='navidad'] .t-pie { background: linear-gradient(90deg, #14532d, #b91c1c); }
+html[data-temporada='navidad'] .cb-open { background: #dc2626; }
+html[data-temporada='navidad'] .cb-open::before { content: '🎅'; margin-right: 4px; }
+/* guirnalda de luces bajo el menú */
+html[data-temporada='navidad'] .nav::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -12px; height: 14px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 5px 7px at 12px 8px, #ef4444 90%, transparent 100%) 0 0 / 96px 14px repeat-x,
+    radial-gradient(ellipse 5px 7px at 36px 8px, #facc15 90%, transparent 100%) 0 0 / 96px 14px repeat-x,
+    radial-gradient(ellipse 5px 7px at 60px 8px, #22c55e 90%, transparent 100%) 0 0 / 96px 14px repeat-x,
+    radial-gradient(ellipse 5px 7px at 84px 8px, #3b82f6 90%, transparent 100%) 0 0 / 96px 14px repeat-x,
+    linear-gradient(#14532d, #14532d) 0 1px / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.7));
+  animation: t-luces 1.6s steps(2) infinite;
+}
+@keyframes t-luces { 50% { filter: drop-shadow(0 0 1px rgba(250, 204, 21, 0.2)) brightness(0.75); } }
+
+/* ═══════════════════ AÑO NUEVO ═══════════════════ */
+html[data-temporada='enero'] { --brand: #d97706; --brand-2: #b45309; --brand-soft: #fffbeb; }
+html[data-temporada='enero'] .temporada { background: linear-gradient(90deg, #111827, #78350f 50%, #111827); }
+html[data-temporada='enero'] .grad { background-image: linear-gradient(100deg, #f59e0b, #ec4899 55%, #8b5cf6); }
+html[data-temporada='enero'] .btn-primary { background: linear-gradient(135deg, #f59e0b, #b45309); }
+html[data-temporada='enero'] .brand svg path { stroke: #d97706; }
+html[data-temporada='enero'] .brand svg circle { fill: #ec4899; }
+html[data-temporada='enero'] .t-pie { background: linear-gradient(90deg, #111827, #78350f); }
+
+/* ═══════════════════ SAN VALENTÍN ═══════════════════ */
+html[data-temporada='san-valentin'] { --brand: #e11d48; --brand-2: #be123c; --brand-soft: #fff1f2; }
+html[data-temporada='san-valentin'] .temporada { background: linear-gradient(90deg, #be123c, #ec4899); }
+html[data-temporada='san-valentin'] .grad { background-image: linear-gradient(100deg, #e11d48, #ec4899 55%, #f472b6); }
+html[data-temporada='san-valentin'] .btn-primary { background: linear-gradient(135deg, #f43f5e, #be123c); }
+html[data-temporada='san-valentin'] .brand svg path { stroke: #e11d48; }
+html[data-temporada='san-valentin'] .t-caen span { color: #f43f5e; }
+html[data-temporada='san-valentin'] .t-pie { background: linear-gradient(90deg, #be123c, #ec4899); }
+
+/* ═══════════════════ VUELTA AL COLE ═══════════════════ */
+html[data-temporada='vuelta'] { --brand: #2563eb; --brand-2: #1d4ed8; --brand-soft: #eff6ff; }
+html[data-temporada='vuelta'] .temporada { background: linear-gradient(90deg, #1d4ed8, #ca8a04); }
+html[data-temporada='vuelta'] .grad { background-image: linear-gradient(100deg, #2563eb, #0ea5e9 50%, #eab308); }
+html[data-temporada='vuelta'] .btn-primary { background: #1d4ed8; }
+html[data-temporada='vuelta'] .t-pie { background: linear-gradient(90deg, #1d4ed8, #ca8a04); }
+
+/* ═══════════════════ HALLOWEEN ═══════════════════ */
+html[data-temporada='halloween'] { --brand: #ea580c; --brand-2: #c2410c; --brand-soft: #fff7ed; }
+html[data-temporada='halloween'] .temporada { background: linear-gradient(90deg, #1c1917, #7c2d12 50%, #4c1d95); }
+html[data-temporada='halloween'] .grad { background-image: linear-gradient(100deg, #f97316, #a855f7 60%, #4c1d95); }
+html[data-temporada='halloween'] .btn-primary { background: linear-gradient(135deg, #f97316, #7c2d12); }
+html[data-temporada='halloween'] .brand svg path { stroke: #ea580c; }
+html[data-temporada='halloween'] .brand svg circle { fill: #7c3aed; }
+html[data-temporada='halloween'] .t-pie { background: linear-gradient(90deg, #1c1917, #4c1d95); }
+
+/* ═══════════════════ BLACK FRIDAY ═══════════════════ */
+html[data-temporada='black-friday'] { --brand: #111827; --brand-2: #000; --brand-soft: #fefce8; }
+html[data-temporada='black-friday'] .temporada { background: #000; color: #facc15; }
+html[data-temporada='black-friday'] .temporada a { background: #facc15; color: #000; }
+html[data-temporada='black-friday'] .grad { background-image: linear-gradient(100deg, #000, #ca8a04 60%, #facc15); }
+html[data-temporada='black-friday'] .btn-primary { background: #000; color: #facc15; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+html[data-temporada='black-friday'] .brand svg path { stroke: #000; }
+html[data-temporada='black-friday'] .brand svg circle { fill: #facc15; }
+html[data-temporada='black-friday'] .t-pie { background: #000; color: #facc15; }
+
+@media (prefers-reduced-motion: reduce) {
+  .temporada::after, .t-gorro-papa-noel, html[data-temporada='navidad'] .nav::after { animation: none; }
+}
+@media (max-width: 700px) {
+  .temporada { font-size: 0.88rem; }
+  .temporada a { margin-top: 6px; }
+}

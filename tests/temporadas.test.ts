@@ -16,6 +16,8 @@ test('Navidad va del 1 de diciembre al 6 de enero, cruzando de año', () => {
 test('fuera de temporada no se muestra nada', () => {
   assert.equal(temporadaActiva(dia(3, 15)), null);
   assert.equal(temporadaActiva(dia(7, 10)), null);
+  assert.equal(temporadaActiva(dia(2, 14))?.id, 'san-valentin');
+  assert.equal(temporadaActiva(dia(10, 31))?.id, 'halloween');
 });
 
 test('las temporadas no se pisan y solo ofrecen cosas gratis que existen', () => {
@@ -30,6 +32,7 @@ test('las temporadas no se pisan y solo ofrecen cosas gratis que existen', () =>
     }
   for (const t of TEMPORADAS) {
     assert.ok(['/reservar', '/informe-resenas'].includes(t.enlace), t.id);
-    assert.ok(!/\d+\s?€|%/.test(t.texto), `${t.id}: sin precios ni descuentos inventados`);
+    assert.ok(!/\d+\s?€|%/.test(t.texto + t.pie), `${t.id}: sin precios ni descuentos inventados`);
+    assert.ok(t.icono && t.caen.length > 0 && t.pie.length > 10, `${t.id}: disfraz completo`);
   }
 });
