@@ -1,12 +1,54 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { TITULAR as T, LEGAL_ACTUALIZADO } from '../data/legal';
 ---
 <Legal title="Política de cookies">
-  <p>Esta web no usa cookies de publicidad ni de seguimiento, por eso no te mostramos ningún banner.</p>
-  <h2>Analítica: Cloudflare Web Analytics</h2>
-  <p>Para saber cuántas personas visitan la web y qué páginas funcionan mejor usamos Cloudflare Web Analytics. Es una herramienta de analítica que <strong>no usa cookies ni guarda datos personales</strong>: no te identifica ni te sigue entre sitios web, y por eso no necesita tu consentimiento.</p>
-  <h2>Almacenamiento técnico</h2>
-  <p>Si accedes al área de cliente, tu navegador guarda una sesión (almacenamiento local) para que no tengas que identificarte en cada visita. Es imprescindible para el servicio y se borra al cerrar sesión.</p>
-  <h2>Si en el futuro añadimos otras herramientas</h2>
-  <p>Te pediremos permiso antes de activar cualquier cookie que no sea técnica y actualizaremos esta página.</p>
+  <p class="muted">Última actualización: {LEGAL_ACTUALIZADO}</p>
+  <p>Esta política explica qué cookies y tecnologías parecidas usa la web tuagencia.tech, como el almacenamiento local del navegador, conforme al artículo 22.2 de la Ley 34/2002 (LSSI-CE) y a la Guía sobre el uso de las cookies de la Agencia Española de Protección de Datos.</p>
+
+  <h2>1. Qué son las cookies</h2>
+  <p>Las cookies son pequeños archivos que una web guarda en tu navegador. Otras tecnologías funcionan de forma parecida, como el almacenamiento local (<em>localStorage</em>) y el de sesión (<em>sessionStorage</em>). A todas ellas las llamamos aquí, para simplificar, «cookies».</p>
+
+  <h2>2. En resumen</h2>
+  <ul>
+    <li><strong>No usamos cookies de publicidad, de seguimiento ni de redes sociales.</strong></li>
+    <li>Solo usamos almacenamiento <strong>técnico y necesario</strong> para que la web y el área de cliente funcionen. La ley no exige pedir consentimiento para este tipo de almacenamiento, y por eso no te mostramos ningún banner de cookies.</li>
+    <li>Para contar las visitas usamos una analítica <strong>sin cookies</strong> que no te identifica.</li>
+  </ul>
+
+  <h2>3. Qué guardamos en tu navegador</h2>
+  <div class="tabla">
+    <table>
+      <thead>
+        <tr><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Para qué sirve</th><th scope="col">Duración</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>sb-…-auth-token</code></td><td>Almacenamiento local · Supabase (propia)</td><td>Mantiene tu sesión iniciada en el área de cliente. Solo se crea si inicias sesión.</td><td>Hasta que cierras sesión</td></tr>
+        <tr><td><code>ta_sesion</code></td><td>Almacenamiento local (propia)</td><td>Guarda tu nombre, tu rol y tu email para mostrar el menú de tu cuenta en la cabecera mientras tienes la sesión iniciada.</td><td>Hasta que cierras sesión</td></tr>
+        <tr><td><code>ta_email</code></td><td>Almacenamiento local (propia)</td><td>Recuerda el email con el que entraste al área de cliente, para que no tengas que volver a escribirlo. Solo se crea si inicias sesión o te registras.</td><td>Hasta que eliges «Cambiar de cuenta» o borras los datos del navegador</td></tr>
+        <tr><td><code>ta_pre</code>, <code>ta_inicio</code></td><td>Almacenamiento de sesión (propia)</td><td>Evitan que la animación de carga se repita en cada página durante tu visita.</td><td>Se borran al cerrar la pestaña</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Todos estos elementos son técnicos: sirven para prestarte un servicio que tú pides (navegar por la web o usar tu cuenta) y no se usan para analizar tu comportamiento ni para publicidad.</p>
+
+  <h2>4. Servicios de terceros</h2>
+  <ul>
+    <li><strong>Cloudflare Web Analytics:</strong> mide cuántas personas visitan la web y qué páginas se ven. <strong>No usa cookies ni almacenamiento en tu navegador</strong>, no guarda tu dirección IP para identificarte y no te sigue entre webs.</li>
+  </ul>
+  <p>Los botones de WhatsApp e Instagram son enlaces normales: no cargan nada de Meta hasta que pulsas en ellos. A partir de ahí se aplican las políticas de privacidad y de cookies de esas plataformas.</p>
+
+  <h2>5. Cómo borrar o bloquear las cookies</h2>
+  <p>Puedes borrar en cualquier momento las cookies y los datos que esta web guarda en tu navegador, o bloquearlos, desde la configuración de tu navegador:</p>
+  <ul>
+    <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Google Chrome</a></li>
+    <li><a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+    <li><a href="https://support.apple.com/es-es/105082" target="_blank" rel="noopener">Safari</a></li>
+    <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">Microsoft Edge</a></li>
+  </ul>
+  <p>Si bloqueas el almacenamiento técnico, la web se seguirá viendo, pero no podrás mantener la sesión iniciada en el área de cliente.</p>
+
+  <h2>6. Cambios en esta política</h2>
+  <p>Si en el futuro añadimos herramientas que usen cookies no técnicas (por ejemplo, de analítica con cookies o de publicidad), <strong>te pediremos permiso antes de activarlas</strong> con un aviso que te permitirá aceptarlas, rechazarlas o configurarlas con la misma facilidad, y actualizaremos esta página.</p>
+  <p>Para cualquier duda sobre esta política, escríbenos a <a href={`mailto:${T.email}`}>{T.email}</a>. Más información sobre tus datos en la <a href="/privacidad">política de privacidad</a>.</p>
 </Legal>

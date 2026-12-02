@@ -14,5 +14,13 @@ const { title } = Astro.props;
   .legal { max-width: 760px; }
   .legal :global(h2) { font-size: 1.2rem; margin: 36px 0 10px; }
   .legal :global(p), .legal :global(li) { color: #3a3a3c; }
+  .legal :global(a) { color: var(--brand-2); text-decoration: underline; text-underline-offset: 2px; }
+  .legal :global(h3) { font-size: 1.02rem; margin: 24px 0 8px; }
+  .legal :global(ul ul) { margin-top: 6px; }
+  .legal :global(.tabla) { overflow-x: auto; margin: 12px 0 8px; }
+  .legal :global(table) { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .legal :global(th), .legal :global(td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e5e5ea; color: #3a3a3c; }
+  .legal :global(th) { color: #1d1d1f; font-weight: 600; white-space: nowrap; }
+  .legal :global(code) { font-size: 0.85em; background: #f5f5f7; padding: 1px 5px; border-radius: 5px; }
   .legal :global(.pend) { background: #fff7e6; color: #92400e; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
 </style>

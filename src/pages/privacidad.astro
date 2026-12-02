@@ -1,18 +1,131 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { TITULAR as T } from '../data/legal';
+import { TITULAR as T, LEGAL_ACTUALIZADO, MESES_CONSERVACION_LEADS as MESES } from '../data/legal';
 ---
 <Legal title="Política de privacidad">
-  <h2>Responsable del tratamiento</h2>
-  <p>{T.nombre} · {T.nif} · {T.domicilio} · {T.email}</p>
-  <h2>Qué datos tratamos y para qué</h2>
-  <p>Los datos que nos envías por el formulario (nombre, negocio, email, teléfono y mensaje) para responder a tu consulta y, si lo pides, preparar una propuesta. Si reservas una llamada, tu nombre, email, teléfono (opcional), mensaje (opcional) y el día y la hora que elijas, para agendarla y enviarte la invitación. Si creas una cuenta en el área de cliente, tu nombre, negocio, email, teléfono y contraseña (que se guarda cifrada), además de las solicitudes que envíes. Si eres cliente, los datos necesarios para prestarte el servicio.</p>
-  <h2>Base legal</h2>
-  <p>Tu consentimiento al enviar el formulario, reservar una llamada o crear una cuenta y, en el caso de clientes, la ejecución del contrato.</p>
-  <h2>Dónde se guardan</h2>
-  <p>En una base de datos de Supabase alojada en la Unión Europea (Irlanda). Las llamadas que reservas se crean en el calendario de Google Calendar del titular y la videollamada se realiza con Google Meet, por lo que Google actúa como proveedor y puede tratar esos datos fuera de la Unión Europea con las garantías contractuales que ofrece (cláusulas contractuales tipo o Marco de Privacidad de Datos UE-EE. UU.). La web se aloja en Cloudflare, que también aplica medidas anti-spam y mide las visitas con Cloudflare Web Analytics (sin cookies y sin guardar datos personales). No vendemos tus datos ni los cedemos a terceros para sus propios fines.</p>
-  <h2>Cuánto tiempo</h2>
-  <p>Mientras dure la relación comercial o hasta que nos pidas que los borremos. Las consultas que no terminen en contrato se borran como máximo a los 12 meses.</p>
-  <h2>Tus derechos</h2>
-  <p>Puedes acceder, rectificar, suprimir, oponerte, limitar el tratamiento o pedir la portabilidad de tus datos escribiendo a {T.email}. Si no quedas conforme, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  <p class="muted">Última actualización: {LEGAL_ACTUALIZADO}</p>
+  <p>Esta política explica qué datos personales tratamos en TuAgencia, para qué, con qué base legal, durante cuánto tiempo y qué derechos tienes. Cumple el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+  <h2>Resumen</h2>
+  <div class="tabla">
+    <table>
+      <tbody>
+        <tr><th scope="row">Responsable</th><td>{T.nombre} (TuAgencia) · NIF {T.nif}</td></tr>
+        <tr><th scope="row">Finalidades</th><td>Responder a tus consultas, preparar auditorías, informes y propuestas, gestionar reservas de llamadas, dar acceso al área de cliente y prestar y facturar los servicios contratados.</td></tr>
+        <tr><th scope="row">Bases legales</th><td>Tu solicitud (medidas precontractuales), el contrato, tu consentimiento, el cumplimiento de obligaciones legales y nuestro interés legítimo en la seguridad de la web.</td></tr>
+        <tr><th scope="row">Destinatarios</th><td>No vendemos ni cedemos tus datos. Los tratan proveedores que nos dan servicio (Supabase, Cloudflare, Google y Zoho) y, cuando la ley lo exige, las administraciones públicas.</td></tr>
+        <tr><th scope="row">Derechos</th><td>Acceso, rectificación, supresión, oposición, limitación, portabilidad y retirada del consentimiento, escribiendo a {T.email}.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1. Quién es el responsable</h2>
+  <ul>
+    <li><strong>Responsable:</strong> {T.nombre}, que opera con el nombre comercial TuAgencia.</li>
+    <li><strong>NIF:</strong> {T.nif}</li>
+    <li><strong>Domicilio:</strong> {T.domicilio}</li>
+    <li><strong>Email de contacto para privacidad:</strong> <a href={`mailto:${T.email}?subject=Protecci%C3%B3n%20de%20datos`}>{T.email}</a></li>
+  </ul>
+  <p>Por el tamaño y la actividad de TuAgencia, no estamos obligados a nombrar un delegado de protección de datos. Para cualquier asunto sobre tus datos, escríbenos al email anterior.</p>
+
+  <h2>2. Qué datos tratamos, para qué y con qué base legal</h2>
+
+  <h3>a) Consultas: formulario de contacto, informe gratis de reseñas, calculadora, email y WhatsApp</h3>
+  <ul>
+    <li><strong>Datos:</strong> nombre, nombre del negocio, email, teléfono o WhatsApp, lo que nos cuentas en el mensaje y el servicio que te interesa. En el informe de reseñas, también la ciudad y el enlace de Google Maps de tu negocio. En la calculadora, tu email y los datos del cálculo.</li>
+    <li><strong>Para qué:</strong> responderte, preparar la auditoría, el informe o la propuesta que nos pides y enviarte el resultado del cálculo.</li>
+    <li><strong>Base legal:</strong> la aplicación, a petición tuya, de medidas previas a un posible contrato (art. 6.1.b RGPD). Si tu consulta no tiene que ver con contratar, tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras.</li>
+    <li><strong>Cuánto tiempo:</strong> el necesario para atender tu consulta. Si no llega a haber contrato, la borramos como máximo a los {MESES} meses.</li>
+  </ul>
+
+  <h3>b) Reserva de llamadas (/reservar)</h3>
+  <ul>
+    <li><strong>Datos:</strong> nombre, email, teléfono y mensaje (estos dos, opcionales) y el día y la hora que elijas.</li>
+    <li><strong>Para qué:</strong> agendar la llamada, enviarte la invitación de Google Meet y atenderte en ella.</li>
+    <li><strong>Base legal:</strong> la aplicación, a petición tuya, de medidas previas a un posible contrato (art. 6.1.b RGPD).</li>
+    <li><strong>Cuánto tiempo:</strong> la cita se guarda en nuestro calendario y se borra, como máximo, a los {MESES} meses si no llega a haber contrato.</li>
+  </ul>
+
+  <h3>c) Área de cliente</h3>
+  <ul>
+    <li><strong>Datos:</strong> nombre, negocio, email, teléfono, contraseña (que se guarda cifrada y nunca vemos), las solicitudes y mensajes que nos envías y la información de tus servicios.</li>
+    <li><strong>Para qué:</strong> crear y gestionar tu cuenta, darte acceso a tus paneles e informes y atender tus solicitudes.</li>
+    <li><strong>Base legal:</strong> la relación que aceptas al registrarte y, si eres cliente, el contrato de servicios (art. 6.1.b RGPD).</li>
+    <li><strong>Cuánto tiempo:</strong> mientras tengas la cuenta. Puedes pedirnos que la borremos cuando quieras. Si eres cliente, se aplica además el plazo del apartado siguiente.</li>
+  </ul>
+
+  <h3>d) Clientes: prestación, facturación y cobro de los servicios</h3>
+  <ul>
+    <li><strong>Datos:</strong> datos de contacto, datos fiscales para la factura (nombre o razón social, NIF y domicilio), datos de pago y la información necesaria para prestar el servicio.</li>
+    <li><strong>Para qué:</strong> prestar el servicio contratado, darte soporte, facturar y cobrar, y cumplir nuestras obligaciones contables y fiscales.</li>
+    <li><strong>Base legal:</strong> el contrato (art. 6.1.b RGPD) y el cumplimiento de obligaciones legales (art. 6.1.c RGPD), como la normativa fiscal y mercantil.</li>
+    <li><strong>Cuánto tiempo:</strong> mientras dure el contrato y, después, bloqueados durante los plazos que exige la ley: hasta 6 años para la documentación contable y fiscal.</li>
+  </ul>
+
+  <h3>e) Comunicaciones comerciales</h3>
+  <ul>
+    <li><strong>Para qué:</strong> enviarte novedades sobre nuestros servicios por email o mensajería.</li>
+    <li><strong>Base legal:</strong> tu consentimiento (art. 6.1.a RGPD) o, si ya eres cliente, nuestro interés legítimo en ofrecerte servicios parecidos a los que contrataste (art. 6.1.f RGPD y art. 21.2 LSSI-CE).</li>
+    <li><strong>Cuánto tiempo:</strong> hasta que te des de baja. Puedes hacerlo en cada comunicación o escribiendo a {T.email}.</li>
+  </ul>
+
+  <h3>f) Seguridad de la web</h3>
+  <ul>
+    <li><strong>Datos:</strong> datos técnicos de tu conexión y tu navegador, como la dirección IP.</li>
+    <li><strong>Para qué:</strong> proteger la web y los formularios contra el spam, los ataques y los usos automáticos, y conocer de forma agregada y anónima cuántas visitas recibe la web.</li>
+    <li><strong>Base legal:</strong> nuestro interés legítimo en mantener la web segura y en funcionamiento (art. 6.1.f RGPD).</li>
+    <li><strong>Cuánto tiempo:</strong> el tiempo limitado que conservan estos registros nuestros proveedores técnicos (Cloudflare).</li>
+  </ul>
+
+  <h3>g) Atención de tus derechos</h3>
+  <p>Si ejerces alguno de tus derechos, guardamos tu petición y nuestra respuesta para poder demostrar que cumplimos la ley (art. 6.1.c RGPD) durante el plazo en que puedan exigirse responsabilidades.</p>
+
+  <h2>3. Datos que tratamos por cuenta de nuestros clientes</h2>
+  <p>Cuando montamos un chatbot, un CRM o una automatización para un negocio, los datos de sus propios clientes (por ejemplo, las citas o los mensajes que recibe) los tratamos <strong>en nombre de ese negocio</strong>, como encargados del tratamiento. En ese caso el responsable es el negocio, y firmamos con él un contrato de encargado del tratamiento conforme al artículo 28 del RGPD. Si eres cliente de uno de esos negocios y quieres ejercer tus derechos, dirígete a él directamente.</p>
+
+  <h2>4. Datos obligatorios y datos de otras personas</h2>
+  <p>Los campos marcados como obligatorios en los formularios son necesarios para atender tu petición: si no los rellenas, no podremos hacerlo. Al enviarnos datos, garantizas que son ciertos y que, si son de otra persona, tienes su permiso para compartirlos y le has informado de esta política.</p>
+  <p>Esta web no está dirigida a menores de 14 años, y no tratamos a sabiendas sus datos sin el consentimiento de sus padres o tutores (art. 7 LOPDGDD).</p>
+
+  <h2>5. A quién comunicamos tus datos</h2>
+  <p><strong>No vendemos tus datos ni los cedemos a terceros para sus propios fines.</strong> Solo pueden acceder a ellos:</p>
+  <ul>
+    <li><strong>El equipo de TuAgencia:</strong> las personas que trabajan con el titular y tienen acceso a los datos que necesitan para su trabajo, con deber de confidencialidad.</li>
+    <li><strong>Proveedores que nos prestan servicios (encargados del tratamiento),</strong> que solo pueden usar tus datos siguiendo nuestras instrucciones:
+      <ul>
+        <li><strong>Supabase:</strong> base de datos, cuentas del área de cliente y emails de acceso. Los datos se alojan en servidores de la Unión Europea (Irlanda).</li>
+        <li><strong>Cloudflare:</strong> alojamiento de la web, protección contra ataques y spam y estadísticas de visitas sin cookies (Cloudflare Web Analytics).</li>
+        <li><strong>Google:</strong> Google Calendar y Google Meet para gestionar las llamadas que reservas.</li>
+        <li><strong>Zoho:</strong> correo electrónico corporativo (los emails que nos envías o te enviamos), alojado en centros de datos de la Unión Europea.</li>
+      </ul>
+    </li>
+    <li><strong>Administraciones públicas, jueces y tribunales,</strong> cuando una ley nos obligue (por ejemplo, la Agencia Tributaria).</li>
+  </ul>
+  <p>Si nos escribes por WhatsApp o nos sigues en Instagram, esas plataformas son de Meta, que trata tus datos según sus propias políticas de privacidad. Nosotros solo usaremos esa conversación para responderte.</p>
+
+  <h2>6. Transferencias internacionales</h2>
+  <p>Algunos de estos proveedores (Supabase, Cloudflare, Google y Zoho) son empresas con sede o filiales fuera del Espacio Económico Europeo, por lo que, en determinados casos, tus datos podrían tratarse o consultarse desde fuera de él (por ejemplo, desde Estados Unidos). Solo trabajamos con proveedores que ofrecen las garantías que exige el RGPD: empresas adheridas al Marco de Privacidad de Datos UE-EE. UU. (decisión de adecuación de la Comisión Europea) o cláusulas contractuales tipo aprobadas por la Comisión Europea. Puedes pedirnos más información en {T.email}.</p>
+
+  <h2>7. Decisiones automatizadas</h2>
+  <p>No tomamos decisiones basadas únicamente en el tratamiento automatizado de tus datos ni elaboramos perfiles que produzcan efectos jurídicos sobre ti o te afecten de forma significativa.</p>
+
+  <h2>8. Seguridad</h2>
+  <p>Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos: conexión cifrada (HTTPS), contraseñas cifradas, control de acceso para que cada persona vea solo lo que le corresponde, proveedores con garantías de seguridad y acceso limitado al equipo. Si se produjera una brecha de seguridad que pusiera en riesgo tus datos, lo comunicaríamos a la Agencia Española de Protección de Datos y, cuando proceda, también a ti.</p>
+
+  <h2>9. Tus derechos</h2>
+  <p>Puedes ejercer en cualquier momento, sin coste, estos derechos:</p>
+  <ul>
+    <li><strong>Acceso:</strong> saber qué datos tuyos tratamos.</li>
+    <li><strong>Rectificación:</strong> corregir los datos que sean inexactos.</li>
+    <li><strong>Supresión:</strong> pedir que borremos tus datos.</li>
+    <li><strong>Oposición:</strong> oponerte a un tratamiento, por ejemplo a recibir comunicaciones comerciales.</li>
+    <li><strong>Limitación:</strong> pedir que conservemos tus datos sin usarlos, en determinados casos.</li>
+    <li><strong>Portabilidad:</strong> recibir tus datos en un formato estructurado o que los enviemos a otra empresa.</li>
+    <li><strong>Retirar tu consentimiento:</strong> cuando el tratamiento se base en él, sin que esto afecte a lo que hicimos antes.</li>
+  </ul>
+  <p>Para ejercerlos, escribe a <a href={`mailto:${T.email}?subject=Protecci%C3%B3n%20de%20datos`}>{T.email}</a> con el asunto «Protección de datos», indicando qué derecho quieres ejercer. Si tenemos dudas razonables sobre tu identidad, podremos pedirte información adicional para confirmarla. Te responderemos en el plazo máximo de un mes, ampliable en los casos que prevé el RGPD.</p>
+  <p>Si consideras que no hemos atendido bien tu solicitud, puedes presentar una reclamación ante la <strong>Agencia Española de Protección de Datos</strong> (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+
+  <h2>10. Cambios en esta política</h2>
+  <p>Podemos actualizar esta política para adaptarla a cambios en la web, en nuestros servicios o en la ley. La versión vigente es la publicada en esta página, con la fecha de la última actualización indicada arriba. Si el cambio es importante y tenemos tu email, te avisaremos.</p>
 </Legal>
