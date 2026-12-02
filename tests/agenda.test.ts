@@ -125,6 +125,8 @@ test('POST reservar crea el evento con Google Meet e invita al cliente', async (
   assert.match(ev[0].url, /sendUpdates=all/);
   assert.equal(ev[0].body.conferenceData.createRequest.conferenceSolutionKey.type, 'hangoutsMeet');
   assert.equal(ev[0].body.attendees[0].email, 'lucia@correo.es');
+  assert.equal(ev[0].body.attendees[1].email, 'pablo@tuagencia.tech'); // el equipo también recibe la invitación
+  assert.equal(ev[0].body.attendees.length, 2);
   assert.equal(ev[0].body.start.dateTime, '2026-11-23T09:00:00.000Z');
   assert.equal(ev[0].body.end.dateTime, '2026-11-23T09:30:00.000Z');
   assert.equal(ev[0].body.start.timeZone, 'Europe/Madrid');

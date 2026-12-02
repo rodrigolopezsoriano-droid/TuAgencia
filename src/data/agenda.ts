@@ -10,6 +10,9 @@ export const AGENDA = {
   zona: 'Europe/Madrid',
   duracionMin: 30,
   titulo: 'Llamada con TuAgencia',
+  // Correo del equipo que recibe también la invitación de cada llamada reservada (se añade como invitado).
+  // Así la reserva llega al correo de la agencia aunque el calendario sea de otra cuenta de Google. Vacío = nadie.
+  avisar: 'pablo@tuagencia.tech',
   // Franjas en las que se puede reservar, por día de la semana (0 = domingo … 6 = sábado).
   // Un día con [] no ofrece huecos. Cada franja se trocea en llamadas de `duracionMin`.
   // Lunes a viernes de 9:00 a 20:00 y sábados de 9:00 a 15:00.

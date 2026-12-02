@@ -79,7 +79,10 @@ export async function crearEvento(env: Env, d: DatosReserva): Promise<{ enlaceMe
       description: descripcion,
       start: { dateTime: new Date(d.inicio).toISOString(), timeZone: AGENDA.zona },
       end: { dateTime: new Date(fin).toISOString(), timeZone: AGENDA.zona },
-      attendees: [{ email: d.email, displayName: d.nombre }],
+      attendees: [
+        { email: d.email, displayName: d.nombre },
+        ...(AGENDA.avisar && AGENDA.avisar.toLowerCase() !== d.email.toLowerCase() ? [{ email: AGENDA.avisar, displayName: 'TuAgencia' }] : []),
+      ],
       conferenceData: { createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: 'hangoutsMeet' } } },
       guestsCanModify: false,
       guestsCanInviteOthers: false,
