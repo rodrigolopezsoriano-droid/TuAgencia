@@ -21,7 +21,8 @@ Estilo Apple (limpio, mucho espacio, color de marca `#6366F1`), SEO local y cost
 | Soluciones (una página por cada una) | `src/data/soluciones.ts` |
 | Sectores (una página por cada uno) | `src/data/sectores.ts` |
 | Precios | `src/data/precios.ts` |
-| Datos legales (titular, NIF, domicilio) | `src/data/legal.ts` |
+| Datos legales (titular, NIF, domicilio, fecha de actualización de los textos) | `src/data/legal.ts` · páginas `src/pages/aviso-legal.astro`, `privacidad.astro`, `cookies.astro` |
+| Aviso de protección de datos bajo cada formulario | `src/components/InfoDatos.astro` (si añades un formulario nuevo, ponlo debajo de la casilla de privacidad) |
 | Casos de éxito: censurados / con nombre | `src/data/casos.ts` (no editar a mano) |
 | Cuentas, roles y base de datos | `supabase/schema.sql` · `docs/SUPABASE.md` |
 | Colores y tipografía | `src/styles/global.css` |

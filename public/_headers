@@ -13,3 +13,9 @@
   X-Robots-Tag: noindex, nofollow
 /demo-spaceverona.html
   X-Robots-Tag: noindex, nofollow
+
+# Informes y demos preparados para negocios concretos: que no salgan en Google (no cambiar sus URLs, ya se han enviado)
+/informe_*
+  X-Robots-Tag: noindex, nofollow
+/demo_ruano.html
+  X-Robots-Tag: noindex, nofollow

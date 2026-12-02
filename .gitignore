@@ -10,3 +10,6 @@ casos-privados/
 
 # Skills locales de Claude Code (no se suben)
 .claude/
+
+# Caché local de Wrangler (Cloudflare)
+.wrangler/
