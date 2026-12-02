@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Chatbot from '../components/Chatbot.astro';
 import Carga from '../components/Carga.astro';
+import Temporada from '../components/Temporada.astro';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -89,6 +90,7 @@ const enHref = lang === 'en' ? Astro.url.pathname : altHref ?? '/en/';
     <Carga />
     <div id="progreso" aria-hidden="true"></div>
     <a href="#main" class="sr-only">Saltar al contenido</a>
+    {lang === 'es' && <Temporada />}
     <Header lang={lang} altHref={lang === 'es' ? enHref : esHref} />
     <main id="main"><slot /></main>
     <Footer />

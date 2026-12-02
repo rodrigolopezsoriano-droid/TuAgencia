@@ -1,0 +1,78 @@
+---
+// Aviso de temporada (Navidad, enero, vuelta al cole, Black Friday) + decoración navideña.
+// Se decide en el navegador según la fecha de hoy: se enciende y se apaga solo cada año. Datos: src/data/temporadas.ts
+---
+<div class="temporada" data-temporada hidden>
+  <div class="wrap temporada-in">
+    <p><span data-t-texto></span> <a data-t-enlace href="/reservar"></a></p>
+    <button type="button" class="temporada-x" data-t-cerrar aria-label="Cerrar aviso">×</button>
+  </div>
+</div>
+<div class="nieve" data-nieve aria-hidden="true" hidden></div>
+
+<script>
+  import { TEMPORADAS, temporadaActiva } from '../data/temporadas';
+
+  const forzada = new URLSearchParams(location.search).get('temporada');
+  const t = forzada ? TEMPORADAS.find((x) => x.id === forzada) ?? null : temporadaActiva(new Date());
+  const caja = document.querySelector<HTMLElement>('[data-temporada]');
+  if (t && caja) {
+    document.documentElement.dataset.temporada = t.id;
+    const clave = `ta_temporada_${t.id}_${new Date().getFullYear()}`;
+    let cerrado = false;
+    try { cerrado = localStorage.getItem(clave) === '1'; } catch (e) {}
+    if (!cerrado || forzada) {
+      caja.querySelector('[data-t-texto]')!.textContent = t.texto;
+      const a = caja.querySelector<HTMLAnchorElement>('[data-t-enlace]')!;
+      a.textContent = `${t.boton} →`;
+      a.href = t.enlace;
+      caja.hidden = false;
+      caja.querySelector('[data-t-cerrar]')!.addEventListener('click', () => {
+        caja.hidden = true;
+        try { localStorage.setItem(clave, '1'); } catch (e) {}
+      });
+    }
+    if (t.decoracion === 'navidad' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const nieve = document.querySelector<HTMLElement>('[data-nieve]');
+      if (nieve) nieve.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .temporada { background: var(--ink); color: #fff; font-size: 0.92rem; }
+  :global(html[data-temporada='navidad']) .temporada { background: linear-gradient(90deg, #0f5132, #14532d 50%, #7f1d1d); }
+  .temporada-in { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 8px 0; }
+  .temporada p { margin: 0; text-align: center; line-height: 1.4; }
+  .temporada a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .temporada-x { flex: none; background: transparent; border: 0; color: rgba(255, 255, 255, 0.8); font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+  .temporada-x:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+  /* Guirnalda de luces bajo la barra de navegación (solo en Navidad) */
+  :global(html[data-temporada='navidad'] .nav)::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; pointer-events: none;
+    background:
+      radial-gradient(circle at 10px 4px, #ef4444 3px, transparent 3.5px) 0 0 / 80px 8px repeat-x,
+      radial-gradient(circle at 30px 4px, #facc15 3px, transparent 3.5px) 0 0 / 80px 8px repeat-x,
+      radial-gradient(circle at 50px 4px, #22c55e 3px, transparent 3.5px) 0 0 / 80px 8px repeat-x,
+      radial-gradient(circle at 70px 4px, #60a5fa 3px, transparent 3.5px) 0 0 / 80px 8px repeat-x;
+    animation: luces 2.4s steps(2) infinite;
+  }
+  @keyframes luces { 50% { opacity: 0.55; } }
+
+  /* Nieve suave: una capa fija que no se puede pulsar, no tapa nada y se apaga con «reducir movimiento» */
+  .nieve {
+    position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0.55;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #c7d2fe 50%, transparent 51%),
+      radial-gradient(3px 3px at 120px 80px, #e0e7ff 50%, transparent 51%),
+      radial-gradient(2px 2px at 200px 150px, #c7d2fe 50%, transparent 51%),
+      radial-gradient(2.5px 2.5px at 280px 40px, #e0e7ff 50%, transparent 51%),
+      radial-gradient(2px 2px at 340px 200px, #c7d2fe 50%, transparent 51%);
+    background-size: 360px 240px;
+    animation: nieve 14s linear infinite;
+  }
+  .nieve[hidden] { display: none; }
+  @keyframes nieve { to { background-position: 40px 240px, -30px 240px, 20px 240px, -40px 240px, 30px 240px; } }
+  @media (prefers-reduced-motion: reduce) { .nieve { display: none; } :global(html[data-temporada='navidad'] .nav)::after { animation: none; } }
+</style>
