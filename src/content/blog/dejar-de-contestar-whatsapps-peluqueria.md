@@ -24,7 +24,7 @@ Esta guía explica, en orden y sin humo, cómo reducir esos mensajes hasta que d
 
 Antes de automatizar nada, mide. Durante una semana apunta cuántos mensajes recibes por WhatsApp para pedir cita, cambiarla o preguntar precios y horarios, y cuánto tardas en contestar cada uno.
 
-Con eso tienes tu punto de partida: **mensajes por semana × minutos por mensaje**. Si el resultado son varias horas, ya tienes la razón para seguir leyendo. [DATO PENDIENTE: dato real de cuántos mensajes de este tipo recibe una peluquería al día, solo si tenemos una fuente fiable o datos de nuestros clientes.]
+Con eso tienes tu punto de partida: **mensajes por semana × minutos por mensaje**. Si el resultado son varias horas, ya tienes la razón para seguir leyendo.
 
 ## Paso 1: anota las 5 preguntas que más te repiten
 

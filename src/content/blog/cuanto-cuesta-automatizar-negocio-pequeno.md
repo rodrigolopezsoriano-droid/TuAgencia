@@ -49,7 +49,7 @@ Estas son las cosas que suelen mover el precio de una automatización, sea con n
 - **Cuántas herramientas hay que conectar.** Conectar WhatsApp y un calendario es más sencillo que conectar además un programa de gestión antiguo.
 - **Si tus datos están ordenados.** Si tus clientes están repartidos entre una libreta, un Excel y el móvil, hay que ordenarlos antes.
 - **Si lo que quieres es estándar o a medida.** Un recordatorio de citas es estándar. Un asistente entrenado con tus documentos no lo es.
-- **Costes de terceros.** Algunas herramientas (por ejemplo, ciertas funciones de mensajería profesional) cobran por uso. [DATO PENDIENTE: confirmar qué costes de terceros pueden aparecer según el plan y cómo se comunican al cliente.]
+- **Costes de terceros.** Algunas herramientas (por ejemplo, ciertas funciones de mensajería profesional) cobran por uso. Si en tu caso aparece alguno, te lo diremos en el presupuesto, antes de empezar.
 
 ## Cómo saber si te compensa (la cuenta que hacemos nosotros)
 
@@ -67,7 +67,7 @@ Si en la auditoría no encontramos al menos 3 horas semanales de ahorro en tu ne
 
 ## ¿Y si lo hago yo mismo?
 
-Es posible, sobre todo con herramientas gratuitas o de bajo coste. La pregunta es cuánto vale tu tiempo: montar, probar y mantener una automatización también son horas. [DATO PENDIENTE: estimación de horas de una implantación por cuenta propia, si queremos incluirla.]
+Es posible, sobre todo con herramientas gratuitas o de bajo coste. La pregunta es cuánto vale tu tiempo: montar, probar y mantener una automatización también son horas.
 
 Si disfrutas montándolo y tienes tiempo, adelante. Si prefieres que funcione en un par de semanas y que alguien se ocupe del mantenimiento, para eso estamos.
 
