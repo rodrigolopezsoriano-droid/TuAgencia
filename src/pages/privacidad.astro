@@ -11,9 +11,9 @@ import { TITULAR as T, LEGAL_ACTUALIZADO, MESES_CONSERVACION_LEADS as MESES } fr
     <table>
       <tbody>
         <tr><th scope="row">Responsable</th><td>{T.nombre} (TuAgencia) · NIF {T.nif}</td></tr>
-        <tr><th scope="row">Finalidades</th><td>Responder a tus consultas, preparar auditorías, informes y propuestas, gestionar reservas de llamadas, dar acceso al área de cliente y prestar y facturar los servicios contratados.</td></tr>
-        <tr><th scope="row">Bases legales</th><td>Tu solicitud (medidas precontractuales), el contrato, tu consentimiento, el cumplimiento de obligaciones legales y nuestro interés legítimo en la seguridad de la web.</td></tr>
-        <tr><th scope="row">Destinatarios</th><td>No vendemos ni cedemos tus datos. Los tratan proveedores que nos dan servicio (Supabase, Cloudflare, Google y Zoho) y, cuando la ley lo exige, las administraciones públicas.</td></tr>
+        <tr><th scope="row">Finalidades</th><td>Responder a tus consultas, preparar auditorías, informes y propuestas, gestionar reservas de llamadas, dar acceso al área de cliente, prestar y facturar los servicios contratados y ofrecer nuestros servicios a otros negocios.</td></tr>
+        <tr><th scope="row">Bases legales</th><td>Tu solicitud (medidas precontractuales), el contrato, tu consentimiento, el cumplimiento de obligaciones legales y nuestro interés legítimo en la seguridad de la web y en dar a conocer nuestros servicios a otros negocios.</td></tr>
+        <tr><th scope="row">Destinatarios</th><td>No vendemos ni cedemos tus datos. Los tratan proveedores que nos dan servicio (Supabase, Cloudflare, Google, Zoho y proveedores de inteligencia artificial) y, cuando la ley lo exige, las administraciones públicas.</td></tr>
         <tr><th scope="row">Derechos</th><td>Acceso, rectificación, supresión, oposición, limitación, portabilidad y retirada del consentimiento, escribiendo a {T.email}.</td></tr>
       </tbody>
     </table>
@@ -69,7 +69,19 @@ import { TITULAR as T, LEGAL_ACTUALIZADO, MESES_CONSERVACION_LEADS as MESES } fr
     <li><strong>Cuánto tiempo:</strong> hasta que te des de baja. Puedes hacerlo en cada comunicación o escribiendo a {T.email}.</li>
   </ul>
 
-  <h3>f) Seguridad de la web</h3>
+  <h3>f) Negocios a los que ofrecemos nuestros servicios por iniciativa propia</h3>
+  <p>Buscamos negocios a los que nuestros servicios les puedan ser útiles. Si te hemos contactado sin que nos escribieras antes, este apartado te explica de dónde salen tus datos y qué hacemos con ellos.</p>
+  <ul>
+    <li><strong>Datos:</strong> los datos de contacto que publica el propio negocio (nombre comercial, sector, dirección, teléfono, email y web) y, si el negocio es de un autónomo, su nombre cuando aparece en esos datos públicos. También el resultado de una revisión técnica de su web pública (por ejemplo, si carga rápido o si permite reservar).</li>
+    <li><strong>De dónde los obtenemos:</strong> de fuentes de acceso público: la web del propio negocio, su ficha de Google Maps y directorios de empresas. No compramos bases de datos.</li>
+    <li><strong>Para qué:</strong> valorar si podemos ayudar a ese negocio y ofrecerle nuestros servicios en persona o por teléfono, en relación con su actividad profesional.</li>
+    <li><strong>Base legal:</strong> nuestro interés legítimo en dar a conocer nuestros servicios a otros negocios (art. 6.1.f RGPD), con la presunción del artículo 19 de la LOPDGDD para los datos de contacto de empresarios individuales y profesionales. Hemos valorado por escrito que este interés no perjudica tus derechos, porque solo usamos datos que el negocio publica para ser contactado y solo para hablarle de su actividad.</li>
+    <li><strong>Garantías:</strong> no enviamos emails ni mensajes comerciales a quien no nos ha dado permiso. Antes de llamar por teléfono consultamos los sistemas de exclusión publicitaria (Lista Robinson). En el primer contacto te decimos quiénes somos y cómo oponerte.</li>
+    <li><strong>Cuánto tiempo:</strong> si no te interesa, borramos tus datos como máximo a los {MESES} meses. Si te opones, solo guardamos lo mínimo (por ejemplo, el teléfono o el email) en una lista de exclusión, para no volver a contactarte nunca.</li>
+    <li><strong>Oposición:</strong> puedes oponerte en cualquier momento, sin dar explicaciones, diciéndonoslo en la llamada o escribiendo a {T.email}.</li>
+  </ul>
+
+  <h3>g) Seguridad de la web</h3>
   <ul>
     <li><strong>Datos:</strong> datos técnicos de tu conexión y tu navegador, como la dirección IP.</li>
     <li><strong>Para qué:</strong> proteger la web y los formularios contra el spam, los ataques y los usos automáticos, y conocer de forma agregada y anónima cuántas visitas recibe la web.</li>
@@ -77,7 +89,7 @@ import { TITULAR as T, LEGAL_ACTUALIZADO, MESES_CONSERVACION_LEADS as MESES } fr
     <li><strong>Cuánto tiempo:</strong> el tiempo limitado que conservan estos registros nuestros proveedores técnicos (Cloudflare).</li>
   </ul>
 
-  <h3>g) Atención de tus derechos</h3>
+  <h3>h) Atención de tus derechos</h3>
   <p>Si ejerces alguno de tus derechos, guardamos tu petición y nuestra respuesta para poder demostrar que cumplimos la ley (art. 6.1.c RGPD) durante el plazo en que puedan exigirse responsabilidades.</p>
 
   <h2>3. Datos que tratamos por cuenta de nuestros clientes</h2>
@@ -96,6 +108,7 @@ import { TITULAR as T, LEGAL_ACTUALIZADO, MESES_CONSERVACION_LEADS as MESES } fr
         <li><strong>Supabase:</strong> base de datos, cuentas del área de cliente y emails de acceso. Los datos se alojan en servidores de la Unión Europea (Irlanda).</li>
         <li><strong>Cloudflare:</strong> alojamiento de la web, protección contra ataques y spam y estadísticas de visitas sin cookies (Cloudflare Web Analytics).</li>
         <li><strong>Google:</strong> Google Calendar y Google Meet para gestionar las llamadas que reservas.</li>
+        <li><strong>Proveedores de inteligencia artificial:</strong> para revisar webs públicas de negocios y preparar borradores internos (propuestas, resúmenes). No les enviamos datos sensibles y elegimos proveedores cuyas condiciones excluyen entrenar sus modelos con estos datos.</li>
         <li><strong>Zoho:</strong> correo electrónico corporativo (los emails que nos envías o te enviamos), alojado en centros de datos de la Unión Europea.</li>
       </ul>
     </li>
@@ -104,7 +117,7 @@ import { TITULAR as T, LEGAL_ACTUALIZADO, MESES_CONSERVACION_LEADS as MESES } fr
   <p>Si nos escribes por WhatsApp o nos sigues en Instagram, esas plataformas son de Meta, que trata tus datos según sus propias políticas de privacidad. Nosotros solo usaremos esa conversación para responderte.</p>
 
   <h2>6. Transferencias internacionales</h2>
-  <p>Algunos de estos proveedores (Supabase, Cloudflare, Google y Zoho) son empresas con sede o filiales fuera del Espacio Económico Europeo, por lo que, en determinados casos, tus datos podrían tratarse o consultarse desde fuera de él (por ejemplo, desde Estados Unidos). Solo trabajamos con proveedores que ofrecen las garantías que exige el RGPD: empresas adheridas al Marco de Privacidad de Datos UE-EE. UU. (decisión de adecuación de la Comisión Europea) o cláusulas contractuales tipo aprobadas por la Comisión Europea. Puedes pedirnos más información en {T.email}.</p>
+  <p>Algunos de estos proveedores (Supabase, Cloudflare, Google, Zoho y los de inteligencia artificial) son empresas con sede o filiales fuera del Espacio Económico Europeo, por lo que, en determinados casos, tus datos podrían tratarse o consultarse desde fuera de él (por ejemplo, desde Estados Unidos). Solo trabajamos con proveedores que ofrecen las garantías que exige el RGPD: empresas adheridas al Marco de Privacidad de Datos UE-EE. UU. (decisión de adecuación de la Comisión Europea) o cláusulas contractuales tipo aprobadas por la Comisión Europea. Puedes pedirnos más información en {T.email}.</p>
 
   <h2>7. Decisiones automatizadas</h2>
   <p>No tomamos decisiones basadas únicamente en el tratamiento automatizado de tus datos ni elaboramos perfiles que produzcan efectos jurídicos sobre ti o te afecten de forma significativa.</p>

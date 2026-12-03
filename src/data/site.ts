@@ -54,7 +54,7 @@ export const FAQ = [
   },
   {
     p: '¿Qué pasa con los datos de mis clientes?',
-    r: 'Cumplimos el RGPD: alojamos los datos en servidores de la Unión Europea, firmamos contigo un contrato de encargado del tratamiento y usamos proveedores de IA que no entrenan con tus datos.',
+    r: 'Cumplimos el RGPD: siempre que es posible alojamos los datos en servidores de la Unión Europea, firmamos contigo un contrato de encargado del tratamiento y solo usamos proveedores de IA cuyas condiciones excluyen entrenar con tus datos.',
   },
   {
     p: '¿Hay permanencia?',

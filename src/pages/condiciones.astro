@@ -1,0 +1,80 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { TITULAR as T, LEGAL_ACTUALIZADO } from '../data/legal';
+import { GARANTIA } from '../data/site';
+import { MESES_INTRO } from '../data/precios';
+---
+<Legal title="Condiciones de contratación">
+  <p class="muted">Última actualización: {LEGAL_ACTUALIZADO}</p>
+  <p>Estas condiciones regulan los servicios que presta {T.nombre} (NIF {T.nif}), con nombre comercial TuAgencia y domicilio en {T.domicilio} («TuAgencia»), a sus clientes. Se aplican junto con la propuesta o presupuesto por escrito que acepte cada cliente. Si algo de la propuesta no coincide con estas condiciones, manda la propuesta.</p>
+
+  <h2>1. A quién van dirigidos los servicios</h2>
+  <p>Solo contratamos con empresas, profesionales y autónomos, para su actividad empresarial o profesional. No vendemos a consumidores. Al aceptar una propuesta, el cliente confirma que contrata para su negocio.</p>
+
+  <h2>2. Cómo se contrata</h2>
+  <ul>
+    <li>Primero hacemos una auditoría gratuita y sin compromiso. {GARANTIA}</li>
+    <li>Después enviamos una propuesta por escrito con el servicio, su alcance, los plazos, el precio y, si los hay, los costes de terceros.</li>
+    <li>El contrato queda cerrado cuando el cliente acepta la propuesta por escrito (por ejemplo, respondiendo al email o firmándola). La propuesta es válida 30 días.</li>
+    <li>Si vamos a tratar datos personales de los clientes del negocio, firmamos además el contrato de encargado del tratamiento del apartado 9.</li>
+  </ul>
+
+  <h2>3. Precios e impuestos</h2>
+  <ul>
+    <li>Los precios de la web son orientativos. El precio que vale es el de la propuesta aceptada.</li>
+    <li>Todos los precios son <strong>sin IVA</strong>. En la factura se añade el IVA al tipo vigente y, cuando la ley lo exija, se aplica la retención que corresponda.</li>
+    <li>Los precios de introducción de los planes se aplican durante los {MESES_INTRO} primeros meses de cuota. Después se aplica la cuota normal indicada en la propuesta.</li>
+    <li>Los servicios de terceros que necesite el cliente y que no estén incluidos en la propuesta (por ejemplo, dominios, licencias de programas, mensajes de WhatsApp Business o SMS) los paga el cliente directamente al proveedor, o se le repercuten sin margen, siempre avisándole antes.</li>
+  </ul>
+
+  <h2>4. Facturación y pago</h2>
+  <ul>
+    <li><strong>Puesta en marcha:</strong> se factura al aceptar la propuesta y se paga antes de empezar el trabajo.</li>
+    <li><strong>Cuota mensual:</strong> se factura al principio de cada mes de servicio y se paga por adelantado.</li>
+    <li>El pago se hace por transferencia bancaria o por el medio que indique la factura, en un plazo de 7 días desde su emisión.</li>
+    <li>Si un pago se retrasa más de 15 días, te avisaremos y, si sigue sin pagarse, podremos suspender el servicio hasta que se pague, sin borrar tus datos. Los retrasos devengan los intereses que fija la Ley 3/2004 de lucha contra la morosidad.</li>
+  </ul>
+
+  <h2>5. Duración, baja y devoluciones</h2>
+  <ul>
+    <li><strong>Sin permanencia:</strong> el servicio mensual se renueva cada mes. Puedes darte de baja cuando quieras avisando por escrito a {T.email} con 30 días de antelación. Se paga el mes en curso y no se cobra ninguno más.</li>
+    <li><strong>Puesta en marcha:</strong> si cancelas antes de que empecemos a trabajar, te devolvemos el 100 %. Una vez empezado el trabajo, se paga la parte hecha y te devolvemos el resto.</li>
+    <li>Las cuotas de meses ya prestados no se devuelven.</li>
+    <li>TuAgencia también puede terminar el servicio avisando con 30 días, o sin preaviso si el cliente incumple gravemente estas condiciones (por ejemplo, impago o uso ilícito de las herramientas).</li>
+  </ul>
+
+  <h2>6. Qué hacemos y qué necesitamos del cliente</h2>
+  <ul>
+    <li>Prestamos el servicio con diligencia profesional y en los plazos de la propuesta. Los plazos empiezan a contar cuando tenemos los accesos y la información que necesitamos.</li>
+    <li>El cliente nos facilita los accesos, contenidos y datos necesarios, y garantiza que tiene derecho a usarlos (textos, imágenes, listas de clientes, etc.).</li>
+    <li>El cliente es responsable de usar las automatizaciones de forma lícita: por ejemplo, de contar con el permiso de sus clientes para enviarles mensajes comerciales y de informarles en su política de privacidad.</li>
+    <li>Nos comprometemos a lograr el funcionamiento acordado, pero no garantizamos resultados de negocio concretos (ventas, reseñas o reservas), porque dependen de factores ajenos a nosotros. Las cifras de la calculadora y de las demostraciones son estimaciones.</li>
+  </ul>
+
+  <h2>7. Inteligencia artificial</h2>
+  <p>Algunos servicios usan inteligencia artificial. Configuramos los chatbots y asistentes para que avisen de que la persona habla con una IA y para que pasen la conversación a una persona del negocio cuando haga falta. El cliente debe revisar los textos y decisiones importantes antes de usarlos, porque la IA puede cometer errores. Solo usamos proveedores de IA cuyas condiciones excluyen entrenar sus modelos con los datos que les enviamos.</p>
+
+  <h2>8. Propiedad de los datos y del trabajo</h2>
+  <ul>
+    <li>Los datos y contenidos del cliente son siempre suyos. Si se da de baja, se los entregamos en un formato habitual (por ejemplo, CSV o Excel) si los pide en los 30 días siguientes. Después los borramos.</li>
+    <li>Los desarrollos hechos a medida para el cliente (por ejemplo, su web) son suyos una vez pagados.</li>
+    <li>Las herramientas, plantillas y conocimientos propios de TuAgencia que usamos para varios clientes siguen siendo nuestros. Mientras dure el servicio, el cliente puede usarlos sin coste adicional.</li>
+  </ul>
+
+  <h2>9. Protección de datos</h2>
+  <p>Cuando, para prestar el servicio, tratamos datos personales de los clientes o contactos del negocio, lo hacemos como <strong>encargados del tratamiento</strong> y siguiendo solo sus instrucciones. Para ello firmamos un contrato de encargado del tratamiento conforme al artículo 28 del RGPD, que forma parte del contrato. Los datos del propio cliente los tratamos según nuestra <a href="/privacidad">política de privacidad</a>.</p>
+
+  <h2>10. Responsabilidad</h2>
+  <p>Cada parte responde de los daños que cause por incumplir sus obligaciones. Salvo dolo o culpa grave, la responsabilidad total de TuAgencia se limita a lo que el cliente haya pagado en los 12 meses anteriores al hecho que la causa. No respondemos de los fallos de servicios de terceros que no controlamos (por ejemplo, caídas de WhatsApp, Google o del proveedor de internet del cliente), aunque te ayudaremos a resolverlos.</p>
+
+  <h2>11. Confidencialidad</h2>
+  <p>Las dos partes guardarán en secreto la información confidencial de la otra a la que tengan acceso, durante el servicio y después de terminarlo. Solo mostraremos el trabajo hecho a un cliente como caso de éxito si nos da permiso por escrito.</p>
+
+  <h2>12. Cambios en estas condiciones</h2>
+  <p>Podemos actualizar estas condiciones. A los clientes con un servicio en marcha les avisaremos por email con al menos 30 días de antelación, y podrán darse de baja sin coste antes de que se apliquen.</p>
+
+  <h2>13. Ley aplicable y tribunales</h2>
+  <p>Estas condiciones se rigen por la ley española. Para cualquier conflicto, las partes intentarán primero un acuerdo amistoso. Si no lo consiguen, se someten a los juzgados y tribunales de Alcalá de Henares (Madrid), salvo que la ley establezca otro fuero obligatorio.</p>
+
+  <p>¿Dudas? Escríbenos a <a href={`mailto:${T.email}`}>{T.email}</a>.</p>
+</Legal>

@@ -1,9 +1,9 @@
 ---
 title: "Cómo dejar de contestar WhatsApps para dar citas en tu peluquería (guía 2026)"
 description: "Guía paso a paso para dejar de dar citas por WhatsApp a mano en tu peluquería: respuestas rápidas, reservas online, recordatorios y chatbot. Qué automatizar y qué no."
-fecha: 2026-11-18
+fecha: 2026-12-03
 autor: "Pablo Villalvilla Martín"
-draft: true
+draft: false
 solucion: "chatbot-whatsapp"
 sector: "peluquerias-y-barberias"
 cta: "reservar"
@@ -68,6 +68,7 @@ Cuando los pasos anteriores ya funcionan, el siguiente nivel es un **chatbot** c
 - Reserva, cambia y cancela citas directamente en tu calendario.
 - Detecta cuándo hace falta una persona y te pasa la conversación.
 - Habla con el tono de tu negocio.
+- Avisa desde el primer mensaje de que es un asistente automático, como exige la normativa europea de IA.
 
 Y esto es lo que **no** debería hacer: inventarse precios o promesas, ni dejar a un cliente enfadado sin salida. Un buen sistema siempre tiene una puerta abierta hacia ti.
 
