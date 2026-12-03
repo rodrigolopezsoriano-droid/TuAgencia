@@ -6,6 +6,8 @@ import Chatbot from '../components/Chatbot.astro';
 import Carga from '../components/Carga.astro';
 import Temporada from '../components/Temporada.astro';
 import { SITE } from '../data/site';
+import { TEMPORADAS } from '../data/temporadas';
+import { iconoPestanaUrl } from '../data/logoTemporada';
 
 interface Props {
   title: string;
@@ -16,6 +18,9 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description = SITE.descripcion, lang = 'es', altHref, jsonLd, noindex = false } = Astro.props;
+// Temporadas (solo en español): se decide en el navegador antes del primer pintado, para que la pantalla de carga
+// y el icono de la pestaña salgan ya disfrazados. Fechas y textos: src/data/temporadas.ts
+const temporadas = lang === 'es' ? TEMPORADAS.map((t) => ({ id: t.id, desde: t.desde, hasta: t.hasta, icono: iconoPestanaUrl(t) })) : [];
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = title.includes('TuAgencia') ? title : `${title} | TuAgencia`;
 const ogImage = new URL('/og.png', SITE.url).href;
@@ -74,8 +79,22 @@ const enHref = lang === 'en' ? Astro.url.pathname : altHref ?? '/en/';
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify([org, ...extra])} />
-    <script is:inline define:vars={{ claveSb }}>
+    <script is:inline define:vars={{ claveSb, temporadas }}>
       document.documentElement.classList.remove('no-js');
+      try {
+        var f = new URLSearchParams(location.search).get('temporada'), d = new Date(), hoy = (d.getMonth() + 1) * 100 + d.getDate();
+        var mmdd = function (s) { return +s.replace('-', ''); };
+        var tt = temporadas.filter(function (t) {
+          if (f) return t.id === f;
+          var a = mmdd(t.desde), b = mmdd(t.hasta);
+          return a <= b ? hoy >= a && hoy <= b : hoy >= a || hoy <= b;
+        })[0];
+        if (tt) {
+          document.documentElement.dataset.temporada = tt.id;
+          var ic = document.querySelector('link[rel="icon"]');
+          if (ic) { ic.href = tt.icono; ic.removeAttribute('type'); }
+        }
+      } catch (e) {}
       try { if (claveSb && localStorage.getItem(claveSb)) document.documentElement.classList.add('ta-logueado'); } catch (e) {}
       try {
         var h = document.documentElement, ss = sessionStorage;

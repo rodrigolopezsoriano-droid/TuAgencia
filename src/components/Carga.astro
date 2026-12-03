@@ -6,6 +6,14 @@
 //  · al pulsar «Inicio» (el logotipo de la cabecera o del pie, enlaces con [data-inicio]).
 // Al pulsar cualquier otro enlace NO aparece. Sin JavaScript no se muestra. Con «reducir movimiento» se ve una
 // versión tranquila (el logo aparece quieto y se desvanece, sin giros ni trazos animados).
+// En temporada (data-temporada en <html>, lo pone Base.astro antes del primer pintado) se disfraza:
+//  · Navidad: logo rojo y verde, el gorro de Papá Noel cae sobre la «A», nieve, barra de bastón de caramelo y «¡Felices fiestas!».
+//  · Año nuevo: el gorro de fiesta cae sobre la «A».
+import { GORRO_FIESTA, GORRO_PAPA_NOEL } from '../data/logoTemporada';
+const copos = [
+  [6, 0, 7], [14, 2.4, 9], [22, 1.1, 8], [31, 3.2, 10], [39, 0.6, 7.5], [47, 2, 9.5], [55, 1.5, 8], [63, 3.6, 10],
+  [71, 0.3, 8.5], [79, 2.8, 9], [87, 1.8, 7], [94, 0.9, 10],
+];
 ---
 <div id="carga" aria-hidden="true">
   <div class="c-escena">
@@ -19,10 +27,16 @@
         <path class="c-trazo c-d" d="M18 40 H46" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" />
         <circle class="c-punto" cx="32" cy="28" r="3" fill="#6366F1" />
       </svg>
+      <div class="c-gorro c-gorro-noel" set:html={GORRO_PAPA_NOEL} />
+      <div class="c-gorro c-gorro-fiesta" set:html={GORRO_FIESTA} />
     </div>
   </div>
   <div class="c-pal">TUAGENCIA<span>.</span></div>
+  <div class="c-felices">¡Felices fiestas!</div>
   <div class="c-barra"><i></i></div>
+  <div class="c-nieve">
+    {copos.map(([x, d, t]) => <span style={`left:${x}%;animation-delay:-${d}s;animation-duration:${t}s`}>❄</span>)}
+  </div>
 </div>
 
 <style is:global>
@@ -75,6 +89,53 @@
   #carga.anim .c-halo { animation: c-halo 2.4s ease-in-out 0.2s infinite; }
   #carga.anim .c-barra i { animation: c-barra 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards; }
 
+  /* ── Temporadas ─────────────────────────────────────────────────────────── */
+  .c-gorro, .c-felices, .c-nieve { display: none; }
+  .c-gorro { position: absolute; pointer-events: none; opacity: 0; transform-origin: 40% 85%; }
+  .c-logo .c-gorro svg { position: static; display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.18)); }
+  /* Encaja en el vértice de la «A» (32, 8 en la caja de 64 × 64 del logo) */
+  .c-gorro-noel { width: 50px; left: 13px; top: -24px; }
+  .c-gorro-fiesta { width: 26px; left: 20px; top: -22px; }
+
+  html[data-temporada='navidad'] #carga {
+    background: radial-gradient(60% 50% at 80% 30%, rgba(220, 38, 38, 0.08), transparent 70%), radial-gradient(40% 40% at 95% 80%, rgba(22, 163, 74, 0.08), transparent 70%), radial-gradient(45% 40% at 12% 85%, rgba(220, 38, 38, 0.06), transparent 70%), #ffffff;
+  }
+  html[data-temporada='navidad'] .c-frente path { stroke: #dc2626; }
+  html[data-temporada='navidad'] .c-frente { filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.3)); }
+  html[data-temporada='navidad'] .c-sombra path { stroke: #fca5a5; }
+  html[data-temporada='navidad'] .c-punto { fill: #16a34a; }
+  html[data-temporada='navidad'] .c-halo { background: radial-gradient(closest-side, rgba(220, 38, 38, 0.18), rgba(22, 163, 74, 0.1) 55%, transparent); }
+  html[data-temporada='navidad'] .c-pal span { color: #16a34a; }
+  html[data-temporada='navidad'] .c-barra { width: 140px; height: 5px; background: #f3f4f6; }
+  html[data-temporada='navidad'] .c-barra i { background: repeating-linear-gradient(-45deg, #dc2626 0 6px, #fff 6px 12px); background-size: 34px 100%; }
+  html[data-temporada='navidad'] .c-gorro-noel,
+  html[data-temporada='navidad'] .c-felices,
+  html[data-temporada='navidad'] .c-nieve,
+  html[data-temporada='enero'] .c-gorro-fiesta { display: block; }
+  .c-felices { font-size: 15px; font-weight: 600; color: #dc2626; margin-top: -14px; opacity: 0; }
+  .c-nieve { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .c-nieve span { position: absolute; top: -30px; color: #93c5fd; font-size: 18px; text-shadow: 0 0 4px #dbeafe; opacity: 0.85; animation: c-copo linear infinite; }
+  .c-nieve span:nth-child(3n) { font-size: 12px; }
+  .c-nieve span:nth-child(4n) { font-size: 24px; opacity: 0.6; }
+
+  #carga.anim .c-gorro { animation: c-gorro 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s forwards; }
+  #carga.anim .c-felices { animation: c-sube 0.5s ease 1.2s forwards; }
+  html[data-temporada='navidad'] #carga.anim .c-barra i { animation-name: c-barra, c-caramelo; animation-duration: 1.4s, 0.8s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1), linear; animation-delay: 0.2s, 0s; animation-iteration-count: 1, infinite; animation-fill-mode: forwards, none; }
+
+  @keyframes c-gorro {
+    0% { opacity: 0; transform: translateY(-46px) rotate(-55deg); }
+    60% { opacity: 1; transform: translateY(3px) rotate(-12deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(-18deg); }
+  }
+  @keyframes c-caramelo { to { background-position: 34px 0; } }
+  @keyframes c-copo { to { transform: translate3d(24px, 110vh, 0) rotate(200deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .c-gorro { opacity: 1; transform: rotate(-18deg); animation: none !important; }
+    .c-felices { opacity: 1; animation: none !important; }
+    .c-nieve span { animation: none; top: auto; }
+    .c-nieve span:nth-child(odd) { top: 18%; } .c-nieve span:nth-child(even) { top: 72%; }
+  }
+
   @keyframes c-gira { to { transform: rotateY(0deg) rotateX(0deg); } }
   @keyframes c-dibuja { to { stroke-dashoffset: 0; } }
   @keyframes c-aparece { to { opacity: 0.55; } }
@@ -100,8 +161,10 @@
 
   const cargada = new Promise<void>((ok) => (document.readyState === 'complete' ? ok() : addEventListener('load', () => ok(), { once: true })));
   const esperar = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
-  // Se ve como mínimo lo que dura la animación del logo (1,3 s; 0,9 s en la versión tranquila) y como máximo 4 s
-  const minimo = reducir ? 900 : 1300;
+  // Se ve como mínimo lo que dura la animación del logo (1,3 s; 2,1 s con gorro; 0,9 s en la versión tranquila) y como máximo 4 s
+  // En temporada con gorro se alarga un poco, para que dé tiempo a ver caer el gorro (y a leer «¡Felices fiestas!»)
+  const conGorro = ['navidad', 'enero'].includes(html.dataset.temporada ?? '');
+  const minimo = reducir ? 900 : conGorro ? 2100 : 1300;
   const mostrarHasta = () => Promise.race([Promise.all([cargada, esperar(Math.max(0, minimo - (performance.now() - t0)))]), esperar(4000)]);
 
   function ocultar() {
@@ -132,7 +195,7 @@
       if (destino.pathname === location.pathname) {
         // Ya estamos en la portada: animación encima, subimos arriba sin saltos y se retira
         setTimeout(() => { scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); if (location.hash) history.replaceState(null, '', location.pathname); }, 300);
-        setTimeout(ocultar, reducir ? 1000 : 1400);
+        setTimeout(ocultar, reducir ? 1000 : conGorro ? 2100 : 1400);
       } else {
         try { sessionStorage.setItem('ta_inicio', String(Date.now())); } catch { /* sin almacenamiento */ }
         setTimeout(() => location.assign(destino.href), 280);

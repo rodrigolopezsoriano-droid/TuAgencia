@@ -21,7 +21,7 @@ Estilo Apple (limpio, mucho espacio, color de marca `#6366F1`), SEO local y cost
 | Soluciones (una página por cada una) | `src/data/soluciones.ts` |
 | Sectores (una página por cada uno) | `src/data/sectores.ts` |
 | Precios | `src/data/precios.ts` |
-| Datos legales (titular, NIF, domicilio, fecha de actualización de los textos) | `src/data/legal.ts` · páginas `src/pages/aviso-legal.astro`, `privacidad.astro`, `cookies.astro` |
+| Datos legales (titular, NIF, domicilio, fecha de actualización de los textos) | `src/data/legal.ts` · páginas `src/pages/aviso-legal.astro`, `privacidad.astro`, `cookies.astro`, `condiciones.astro` |
 | Aviso de protección de datos bajo cada formulario | `src/components/InfoDatos.astro` (si añades un formulario nuevo, ponlo debajo de la casilla de privacidad) |
 | Casos de éxito: censurados / con nombre | `src/data/casos.ts` (no editar a mano) |
 | Cuentas, roles y base de datos | `supabase/schema.sql` · `docs/SUPABASE.md` |
@@ -34,6 +34,7 @@ Estilo Apple (limpio, mucho espacio, color de marca `#6366F1`), SEO local y cost
 | Testimonio de la portada (oculto si está vacío) · garantía | `TESTIMONIO`, `GARANTIA` en `src/data/site.ts` |
 | Informe gratis de reseñas | `src/pages/informe-resenas.astro` (guarda en `leads` con origen `informe-resenas`) |
 | Asistente de la web (sin IA de pago) | `src/components/Chatbot.astro` · `docs/CHATBOT.md` |
+| Temporadas (Navidad, año nuevo…): textos y fechas · gorros e icono de la pestaña · pantalla de carga | `src/data/temporadas.ts` · `src/data/logoTemporada.ts` · `src/components/Carga.astro` (prueba con `?temporada=navidad`) |
 | Blog (borradores con `draft: true`) | `src/content/blog/*.md` · `src/content.config.ts` |
 
 Los informes `public/informe_*.pdf` y las demos `public/demo*.html` ya se han enviado a clientes: **no cambiar sus nombres ni URLs**.
@@ -43,7 +44,7 @@ Los informes `public/informe_*.pdf` y las demos `public/demo*.html` ya se han en
 ```bash
 npm install       # instalar dependencias
 npm run dev       # servidor local en http://localhost:4321
-npm run build     # compila a dist/ (debe dar 30 páginas sin errores)
+npm run build     # compila a dist/ (debe dar 33 páginas sin errores)
 npm run preview   # sirve dist/ en local
 npm run seo       # revisa canonical, H1 único y description única de todas las páginas (tras npm run build)
 npm test          # pruebas de la agenda (simulan Google) y de la seguridad de la base de datos (Postgres en memoria)
